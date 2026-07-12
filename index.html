@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#35474F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <title>SideCalc</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="titlebar">
+    <span class="titlebar-spacer"></span>
+    <span class="app-title">SideCalc</span>
+    <span class="titlebar-right">
+      <span id="restore-chips" class="restore-chips"></span>
+      <button id="theme-toggle" class="theme-toggle" title="Toggle light / dark">
+        <span class="theme-thumb">🌙</span>
+      </button>
+    </span>
+  </div>
+
+  <main class="panels">
+
+    <!-- ============ CALCULATOR ============ -->
+    <section class="panel" id="calc-panel">
+      <header class="panel-head">
+        <h2>Calculator</h2>
+        <div class="head-right">
+          <div class="seg">
+            <button id="mode-standard" class="seg-btn active">Standard</button>
+            <button id="mode-scientific" class="seg-btn">Scientific</button>
+          </div>
+          <span class="panel-ctl">
+            <button class="pc-btn p-min" data-panel="calc-panel" title="Minimize to title bar">—</button>
+          </span>
+        </div>
+      </header>
+
+      <div class="calc-display">
+        <div id="calc-history" class="calc-history"></div>
+        <div id="calc-expr" class="calc-expr">&nbsp;</div>
+        <div id="calc-result" class="calc-result">0</div>
+      </div>
+
+      <div id="sci-pad" class="pad sci-pad hidden">
+        <button class="key fn" data-ins="sin(">sin</button>
+        <button class="key fn" data-ins="cos(">cos</button>
+        <button class="key fn" data-ins="tan(">tan</button>
+        <button class="key fn" id="deg-toggle">DEG</button>
+        <button class="key fn" data-ins="ln(">ln</button>
+        <button class="key fn" data-ins="log(">log</button>
+        <button class="key fn" data-ins="sqrt(">√</button>
+        <button class="key fn" data-ins="^">xʸ</button>
+        <button class="key fn" data-ins="(">(</button>
+        <button class="key fn" data-ins=")">)</button>
+        <button class="key fn" data-ins="π">π</button>
+        <button class="key fn" data-ins="e">e</button>
+        <button class="key fn" data-ins="^2">x²</button>
+        <button class="key fn" data-ins="!">n!</button>
+        <button class="key fn" data-ins="ans">ans</button>
+        <button class="key fn" data-ins="%">%</button>
+      </div>
+
+      <div class="pad main-pad">
+        <button class="key util" id="key-clear">C</button>
+        <button class="key util" id="key-back">⌫</button>
+        <button class="key util" data-ins="%">%</button>
+        <button class="key op" data-ins="÷">÷</button>
+        <button class="key" data-ins="7">7</button>
+        <button class="key" data-ins="8">8</button>
+        <button class="key" data-ins="9">9</button>
+        <button class="key op" data-ins="×">×</button>
+        <button class="key" data-ins="4">4</button>
+        <button class="key" data-ins="5">5</button>
+        <button class="key" data-ins="6">6</button>
+        <button class="key op" data-ins="−">−</button>
+        <button class="key" data-ins="1">1</button>
+        <button class="key" data-ins="2">2</button>
+        <button class="key" data-ins="3">3</button>
+        <button class="key op" data-ins="+">+</button>
+        <button class="key" data-ins="0">0</button>
+        <button class="key" data-ins=".">.</button>
+        <button class="key" id="key-sign">⁺∕₋</button>
+        <button class="key op eq" id="key-eq">=</button>
+      </div>
+    </section>
+
+    <!-- ============ CURRENCY ============ -->
+    <section class="panel" id="fx-panel">
+      <header class="panel-head">
+        <h2>Currency</h2>
+        <div class="head-right">
+          <button id="fx-refresh" class="ghost-btn" title="Refresh rates">↻</button>
+          <span class="panel-ctl">
+            <button class="pc-btn p-min" data-panel="fx-panel" title="Minimize to title bar">—</button>
+          </span>
+        </div>
+      </header>
+
+      <div class="fx-row">
+        <input id="fx-amount" type="text" inputmode="decimal" value="1" />
+        <select id="fx-from"></select>
+      </div>
+      <button id="fx-swap" class="swap-btn" title="Swap">⇅</button>
+      <div class="fx-row">
+        <div id="fx-result" class="fx-result">—</div>
+        <select id="fx-to"></select>
+      </div>
+
+      <div id="fx-rate-line" class="fx-rate-line">loading rates…</div>
+      <div id="fx-words" class="fx-words"></div>
+
+      <h3 class="sub-head">Quick view</h3>
+      <table class="fx-table" id="fx-table"></table>
+      <div id="fx-updated" class="fx-updated"></div>
+    </section>
+
+    <!-- ============ ASK / VOICE ============ -->
+    <section class="panel wide-panel" id="ask-panel">
+      <header class="panel-head">
+        <h2>Ask</h2>
+        <div class="head-right">
+          <label class="speak-toggle"><input type="checkbox" id="speak-answers" /> speak answers</label>
+          <span class="panel-ctl">
+            <button class="pc-btn" id="ask-settings-btn" title="AI settings">⚙</button>
+            <button class="pc-btn p-min" data-panel="ask-panel" title="Minimize to title bar">—</button>
+          </span>
+        </div>
+      </header>
+
+      <div id="ask-settings" class="ask-settings hidden">
+        <label>Engine
+          <select id="ai-engine">
+            <option value="auto">Auto (Groq → Apple Intelligence → rules)</option>
+            <option value="apple">Apple Intelligence (on-device)</option>
+            <option value="groq">Groq</option>
+            <option value="rules">Built-in rules only</option>
+          </select>
+        </label>
+        <label>Groq API key
+          <input type="password" id="groq-key" placeholder="gsk_… (console.groq.com/keys)" />
+        </label>
+        <div id="ai-status" class="tiny"></div>
+      </div>
+
+      <div id="ask-log" class="ask-log">
+        <div class="ask-hint">
+          Ask in plain English — chained steps work. Try:
+          <div class="chips">
+            <button class="chip">how much is 30 lac in usd and how much per month and how many clients do i need if each client pays 2k per month</button>
+            <button class="chip">how much is 5000 usd in inr</button>
+            <button class="chip">2.5 crore in usd per month</button>
+            <button class="chip">how many clients for 1 crore if each pays 50k per month</button>
+          </div>
+          <p class="tiny">Tip: on a Mac you can also press <b>fn fn</b> to dictate into the box below.</p>
+        </div>
+      </div>
+
+      <div class="ask-input-row">
+        <button id="mic-btn" class="mic-btn" title="Voice input">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>
+        </button>
+        <input id="ask-input" type="text" placeholder="e.g. how much is 30 lac in usd…" />
+        <button id="ask-go" class="go-btn">→</button>
+      </div>
+      <div id="mic-status" class="mic-status"></div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="tab-btn" data-tab="calc-panel"><span class="t-ico">🧮</span>Calc</button>
+    <button class="tab-btn" data-tab="fx-panel"><span class="t-ico">💱</span>Currency</button>
+    <button class="tab-btn" data-tab="ask-panel"><span class="t-ico">✨</span>Ask</button>
+  </nav>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
